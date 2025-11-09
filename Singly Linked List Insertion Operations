@@ -1,0 +1,116 @@
+#include <iostream>
+using namespace std;
+
+class Node {
+public:
+    int data;
+    Node* next;
+    Node(int value) {
+        data = value;
+        next = nullptr;
+    }
+};
+
+class LinkedList {
+    Node* head;
+public:
+    LinkedList() {
+        head = nullptr;
+    }
+
+    void insertAtBeginning(int value) {
+        Node* newnode = new Node(value);
+        newnode->next = head;
+        head = newnode;
+        cout << "Inserted " << value << " at the beginning.\n";
+    }
+
+    void insertAtEnd(int value) {
+        Node* newnode = new Node(value);
+        if (head == nullptr) {
+            head = newnode;
+        } else {
+            Node* temp = head;
+            while (temp->next != nullptr)
+                temp = temp->next;
+            temp->next = newnode;
+        }
+        cout << "Inserted " << value << " at the end.\n";
+    }
+
+    void insertAfter(int key, int value) {
+        Node* temp = head;
+        while (temp != nullptr && temp->data != key)
+            temp = temp->next;
+
+        if (temp == nullptr) {
+            cout << "Node with value " << key << " not found.\n";
+            return;
+        }
+
+        Node* newnode = new Node(value);
+        newnode->next = temp->next;
+        temp->next = newnode;
+        cout << "Inserted " << value << " after node " << key << ".\n";
+    }
+
+    void display() {
+        if (head == nullptr) {
+            cout << "List is empty.\n";
+            return;
+        }
+        Node* temp = head;
+        cout << "Linked List elements: ";
+        while (temp != nullptr) {
+            cout << temp->data << " ";
+            temp = temp->next;
+        }
+        cout << endl;
+    }
+};
+
+int main() {
+    LinkedList list;
+    int choice, value, key;
+
+    do {
+        cout << "\nLinked List Operations Menu\n";
+        cout << "1. Insertion at Beginning\n";
+        cout << "2. Insertion at End\n";
+        cout << "3. Insertion After a Given Node\n";
+        cout << "4. Display Linked List\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Enter value to insert: ";
+                cin >> value;
+                list.insertAtBeginning(value);
+                break;
+            case 2:
+                cout << "Enter value to insert: ";
+                cin >> value;
+                list.insertAtEnd(value);
+                break;
+            case 3:
+                cout << "Enter the node value after which to insert: ";
+                cin >> key;
+                cout << "Enter value to insert: ";
+                cin >> value;
+                list.insertAfter(key, value);
+                break;
+            case 4:
+                list.display();
+                break;
+            case 5:
+                cout << "Exiting program.\n";
+                break;
+            default:
+                cout << "Invalid choice!\n";
+        }
+    } while (choice != 5);
+
+    return 0;
+}
